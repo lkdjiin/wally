@@ -2,7 +2,7 @@ BasicUpstart2(start)
 
 #import "6502lib/macros.asm"
 #import "c64lib/macros.asm"
-/* #import "src/constants.asm" */
+#import "src/constants.asm"
 
 *=* "Main"
 start:
@@ -15,7 +15,7 @@ game_loop:
   rts
 
 #import "src/init.asm"
-/* #import "src/irqs.asm" */
+#import "src/irqs.asm"
 #import "src/update.asm"
 #import "src/render.asm"
 #import "src/inputs.asm"
