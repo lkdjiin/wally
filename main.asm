@@ -17,7 +17,6 @@ game_loop:
 #import "src/macros.asm"
 #import "src/init.asm"
 #import "src/irqs.asm"
-#import "src/render.asm"
 #import "src/joystick.asm"
 #import "src/wally.asm"
 

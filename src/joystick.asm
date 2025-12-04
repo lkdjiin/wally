@@ -1,10 +1,6 @@
 JOYSTICK: {
 //----------------------------------------------------------------------
 read_direction: {
-  // return if raster_line != 0
-  lda RASTER_LINE
-  bne done
-
   test_up:
     Joystick_1_Up()
     bne test_down
