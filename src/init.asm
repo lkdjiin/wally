@@ -30,10 +30,10 @@ init_character_set: {
   sta BORDER
 
   lda #BLACK
-  sta COLOR_BACKGROUND // FIXME just BACKGROUND
+  sta BACKGROUND
 
   lda #PURPLE
-  sta COLOR_CURRENT // FIXME just COLOR
+  sta COLOR
 
   rts
 } // init_character_set
