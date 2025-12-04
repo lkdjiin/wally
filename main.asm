@@ -8,18 +8,18 @@ BasicUpstart2(start)
 start:
   jsr init
 game_loop:
-  jsr update
-  jsr render
-  jsr inputs
+#import "src/update.asm"
+#import "src/inputs.asm"
   jmp game_loop
   rts
 
+/* #import "src/variables.asm" */
+#import "src/macros.asm"
 #import "src/init.asm"
 #import "src/irqs.asm"
-#import "src/update.asm"
 #import "src/render.asm"
-#import "src/inputs.asm"
-/* #import "src/variables.asm" */
+#import "src/joystick.asm"
+#import "src/wally.asm"
 
 *=$2000 "Sprites"
 #import "src/sprite_set.asm"
