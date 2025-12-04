@@ -91,9 +91,9 @@ init_sprite_set: {
   lda #LIGHT_BLUE
   sta SPRITE_0_COLOR
 
-	lda #180
+	lda #32
   sta SPRITE_0_X
-	lda #$B2
+	lda #90
   sta SPRITE_0_Y
 
 	/* ; X coordinate high bits */
