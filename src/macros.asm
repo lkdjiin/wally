@@ -1,36 +1,52 @@
 .macro WallyMoveUp() {
   dec WALLY.move_delay
   bne done
-  dec WALLY.y
   lda WALLY_MOVE_DELAY
   sta WALLY.move_delay
+
+  dec WALLY.y
   done:
 }
 
 .macro WallyMoveDown() {
   dec WALLY.move_delay
   bne done
-  inc WALLY.y
   lda WALLY_MOVE_DELAY
   sta WALLY.move_delay
+
+  inc WALLY.y
   done:
 }
 
 .macro WallyMoveLeft() {
   dec WALLY.move_delay
   bne done
-  dec WALLY.x
   lda WALLY_MOVE_DELAY
   sta WALLY.move_delay
+
+  lda WALLY.x
+  sec
+  sbc #1
+  sta WALLY.x
+  bcs done
+  lda #0
+  sta WALLY.x + 1
   done:
 }
 
 .macro WallyMoveRight() {
   dec WALLY.move_delay
   bne done
-  inc WALLY.x
   lda WALLY_MOVE_DELAY
   sta WALLY.move_delay
+
+  lda WALLY.x
+  clc
+  adc #1
+  sta WALLY.x
+  bcc done
+  lda #1
+  sta WALLY.x + 1
   done:
 }
 
