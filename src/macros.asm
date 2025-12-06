@@ -84,9 +84,9 @@
 }
 
 .macro WallyResetRight() {
-  lda #64
+  lda #70
   sta WALLY.x 
-  lda #0
+  lda #6
   sta WALLY.offset_column
 }
 
