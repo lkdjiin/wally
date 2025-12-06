@@ -18,5 +18,7 @@
 
 
 // Zero page
-// FIXME Not used yet.
-.const LOCATION_PTR = $22 // Pointer on a VRAM address (used to check at collisions)
+
+// Pointer in VRAM at the col,row where is the top-left corner of the
+// Wally's sprite.
+.const LOCATION_PTR = $22 // This is a word, so $23 is also used.

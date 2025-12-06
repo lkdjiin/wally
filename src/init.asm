@@ -1,5 +1,6 @@
 //----------------------------------------------------------------------
 init: {
+  jsr init_wally
   jsr init_character_set
   jsr init_screen_map
   jsr init_sprite_set
@@ -7,6 +8,39 @@ init: {
 
   rts
 } // init
+
+//----------------------------------------------------------------------
+init_wally: {
+  // (column 14) * (8 pixels wide) + (24 left of screen)
+  .var x = 14*8+24
+  lda #x
+  sta WALLY.x
+
+  // (row 20) * (8 pixels tall) + (50 top of screen) + (3 offset because sprites
+  // are only 21 pixels tall, not 24, that is, not really 3 chars)
+  .var y = 20*8+50+3
+  lda #y
+  sta WALLY.y
+
+  lda #14
+  sta WALLY.column
+
+  lda #20
+  sta WALLY.column
+
+  lda #0
+  sta WALLY.offset_column
+  
+  lda #3
+  sta WALLY.offset_row
+
+  // $0400 + column + 40 * row
+  .var ptr = 1024 + 14 + 40 * 20
+  lda #<ptr
+  sta LOCATION_PTR
+  lda #>ptr
+  sta LOCATION_PTR + 1
+} // init_wally
 
 //----------------------------------------------------------------------
 init_character_set: {
