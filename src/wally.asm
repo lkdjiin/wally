@@ -6,12 +6,11 @@ x:
 y: .byte 0
 move_delay: .byte WALLY_MOVE_DELAY
 
-// Useful to keep track of the row, column coordinates of Wally "in real
-// time". FIXME Kept because implemented, but not used yet.
 column: .byte 0
 row: .byte 0
 offset_column: .byte 0
 offset_row: .byte 0
+vram_ptr: .word 0
 
 //----------------------------------------------------------------------
 update_position: {

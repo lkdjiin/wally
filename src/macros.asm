@@ -1,11 +1,46 @@
+// Copy Wally vram_ptr to zero page.
+.macro WallyUpdateLocationPointer() {
+  lda WALLY.vram_ptr
+  sta LOCATION_PTR
+  lda WALLY.vram_ptr + 1
+  sta LOCATION_PTR + 1
+}
+
 .macro WallyMoveUp() {
   dec WALLY.move_delay
   bne done
   lda #WALLY_MOVE_DELAY
   sta WALLY.move_delay
 
-  dec WALLY.y
-  SubWordLByte(LOCATION_PTR, 40)
+  // Si VRAM == échelle alors boom
+  // Seems okay to look at only one target:
+  // SSS
+  // SSS
+  // S?S
+
+  WallyUpdateLocationPointer()
+
+  // Compute first target location
+  IncWord(LOCATION_PTR)
+  AddWordLByte(LOCATION_PTR, 80)
+
+  // Verify first target
+  lda #66 // left part of ladder
+  ldy #0
+  cmp (LOCATION_PTR),y
+  beq ladder_ok // GOT IT!
+
+  lda #67 // right part of ladder
+  cmp (LOCATION_PTR),y
+  beq ladder_ok // GOT IT!
+
+  jmp done
+
+  ladder_ok:
+    brk
+
+  /* dec WALLY.y */
+  /* SubWordLByte(LOCATION_PTR, 40) */
 
   /* dec WALLY.offset_row */
   /* bne done */
@@ -51,6 +86,7 @@
     lda #7
     sta WALLY.offset_column
     dec WALLY.column
+    DecWord(WALLY.vram_ptr)
   next:
     lda WALLY.x
     sec
@@ -59,7 +95,6 @@
     bcs done
     lda #0
     sta WALLY.x + 1
-    DecWord(LOCATION_PTR)
   done:
 }
 
@@ -85,15 +120,15 @@
     lda #0
     sta WALLY.offset_column
     inc WALLY.column
+    IncWord(WALLY.vram_ptr)
   next:
     lda WALLY.x
     clc
     adc #1
-    sta WALLY.x
-    bcc done
+    sta WALLY.x // Increment the x position
+    bcc done    // And take care of the 9th bit if needed
     lda #1
     sta WALLY.x + 1
-    IncWord(LOCATION_PTR)
   done:
 }
 

@@ -30,16 +30,16 @@ init_wally: {
 
   lda #0
   sta WALLY.offset_column
-  
+
   lda #3
   sta WALLY.offset_row
 
   // $0400 + column + 40 * row
   .var ptr = 1024 + 14 + 40 * 20
   lda #<ptr
-  sta LOCATION_PTR
+  sta WALLY.vram_ptr
   lda #>ptr
-  sta LOCATION_PTR + 1
+  sta WALLY.vram_ptr + 1
 } // init_wally
 
 //----------------------------------------------------------------------
@@ -76,42 +76,42 @@ init_character_set: {
 init_screen_map: {
   // Code imported as is from PETSCII Editor.
 
-	lda #$00
-	sta $fb
-	sta $fd
-	sta $f7
+  lda #$00
+  sta $fb
+  sta $fd
+  sta $f7
 
-	lda #$28
-	sta $fc
+  lda #$28
+  sta $fc
 
-	lda #$04
-	sta $fe
+  lda #$04
+  sta $fe
 
-	lda #$e8
-	sta $f9
-	lda #$2b
-	sta $fa
+  lda #$e8
+  sta $f9
+  lda #$2b
+  sta $fa
 
-	lda #$d8
-	sta $f8
+  lda #$d8
+  sta $f8
 
-	ldx #$00
-	ldy #$00
-	lda ($fb),y
-	sta ($fd),y
-	lda ($f9),y
-	sta ($f7),y
-	iny
-	bne *-9
+  ldx #$00
+  ldy #$00
+  lda ($fb),y
+  sta ($fd),y
+  lda ($f9),y
+  sta ($f7),y
+  iny
+  bne *-9
 
-	inc $fc
-	inc $fe
-	inc $fa
-	inc $f8
+  inc $fc
+  inc $fe
+  inc $fa
+  inc $f8
 
-	inx
-	cpx #$04
-	bne *-24
+  inx
+  cpx #$04
+  bne *-24
 
   rts
 } // init_screen_map
@@ -125,22 +125,22 @@ init_sprite_set: {
   lda #LIGHT_BLUE
   sta SPRITE_0_COLOR
 
-	lda #32
+  lda #32
   sta SPRITE_0_X
-	lda #90
+  lda #90
   sta SPRITE_0_Y
 
-	/* ; X coordinate high bits */
-	lda #$00
-	sta $d010
+  /* ; X coordinate high bits */
+  lda #$00
+  sta $d010
 
-	lda #$01
+  lda #$01
   sta SPRITES_MULTICOLOR
 
-	lda #$80
+  lda #$80
   sta SPRITE_0_POINTER
 
-	lda #$01
+  lda #$01
   sta SPRITES_ENABLE
 
   rts
