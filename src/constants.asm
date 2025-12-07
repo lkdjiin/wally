@@ -16,8 +16,12 @@
 // + 6 becausse Wally's sprite has 6 blank rows on his right side
 .const WALLY_SCREEN_LIMIT_RIGHT = 71
 
+.const UP = 1
+.const DOWN = 2
+.const LEFT = 4
+.const RIGHT = 8
 
-// Zero page
+// Zero page -----------------------------------------------------------
 
 // Pointer in VRAM at the col,row where is the top-left corner of the
 // Wally's sprite.

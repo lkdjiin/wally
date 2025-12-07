@@ -157,9 +157,8 @@ init_irq: {
   lda SCREEN_CONTROL // Clear bit#8 of raster line interrupt
   and #%01111111
   sta SCREEN_CONTROL
-  lda #255
-  sta RASTER_LINE
-  // So now raster line #255 will generate an interrupt
+  lda #$fb
+  sta RASTER_LINE // So now raster line $fb will generate an interrupt
   lda #<irq1
   sta INTERRUPT_SERVICE_ROUTINE_ADDRESS
   lda #>irq1
