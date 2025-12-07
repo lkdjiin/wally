@@ -40,13 +40,13 @@ update_position: {
     jsr WALLY.move_down
 
   update_sprite:
-    lda y
+    lda WALLY.y
     sta SPRITE_0_Y
 
-    lda x
+    lda WALLY.x
     sta SPRITE_0_X
 
-    lda x + 1
+    lda WALLY.x + 1
     lsr
     lda SPRITES_X_9TH_BIT
     bcc on_the_left_side
@@ -96,11 +96,11 @@ move_left: {
 //----------------------------------------------------------------------
 move_right: {
   check_right_border:
-    // if x + 1 == 1 and x == 64 then exit
+    // if x + 1 == 1 and x == 72 then exit
     lda WALLY.x + 1
     beq do_it
     lda WALLY.x
-    cmp #64
+    cmp #72
     beq done
 
   do_it:
@@ -128,44 +128,50 @@ move_right: {
 
 //----------------------------------------------------------------------
 move_up: {
-  // Si VRAM == échelle alors boom
-  // Seems okay to look at only one target:
-  // SSS
-  // SSS
-  // S?S
+  // Is Wally on a ladder?
+  //
+  // If offset_row == 0 look at this target:
+  // SS.
+  // S?.
+  // ...
+  //
+  // If offset_row != 0 look at this target:
+  // SS.
+  // SS.
+  // .?.
 
   WallyUpdateLocationPointer()
 
-  // Compute first target location
+  // Compute target location
   IncWord(LOCATION_PTR)
-  AddWordLByte(LOCATION_PTR, 80)
+  AddWordLByte(LOCATION_PTR, 40)
+  lda WALLY.offset_row
+  beq verify_target
+  AddWordLByte(LOCATION_PTR, 40)
 
-  // Verify first target
-  lda #66 // left part of ladder
-  ldy #0
-  cmp (LOCATION_PTR),y
-  beq ladder_ok // GOT IT!
+  verify_target:
+    lda #66 // left part of ladder
+    ldy #0
+    cmp (LOCATION_PTR),y
+    beq ladder_ok // GOT IT!
 
-  lda #67 // right part of ladder
-  cmp (LOCATION_PTR),y
-  beq ladder_ok // GOT IT!
+    lda #67 // right part of ladder
+    cmp (LOCATION_PTR),y
+    beq ladder_ok // GOT IT!
 
-  jmp done
+    jmp done
 
   ladder_ok:
-    brk
-
-  /* dec WALLY.y */
-  /* SubWordLByte(LOCATION_PTR, 40) */
-
-  /* dec WALLY.offset_row */
-  /* bne done */
-  /* lda #8 */
-  /* sta WALL.offset_row */
-  /* dec WALLY.row */
-
-  // XXX Update LOCATION_PTR too?
-
+    dec WALLY.offset_row
+    lda #255
+    cmp WALLY.offset_row
+    bne next
+    lda #7
+    sta WALLY.offset_row
+    dec WALLY.row
+    SubWordLByte(WALLY.vram_ptr, 40)
+  next:
+    dec WALLY.y
   done:
     lda #0
     sta WALLY.wanna_move

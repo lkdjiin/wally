@@ -16,26 +16,25 @@ init_wally: {
   lda #x
   sta WALLY.x
 
-  // (row 20) * (8 pixels tall) + (50 top of screen) + (3 offset because sprites
-  // are only 21 pixels tall, not 24, that is, not really 3 chars)
-  .var y = 20*8+50+3
+  // (row 21) * (8 pixels tall) + (50 top of screen)
+  .var y = 21*8+50
   lda #y
   sta WALLY.y
 
   lda #14
   sta WALLY.column
 
-  lda #20
-  sta WALLY.column
+  lda #21
+  sta WALLY.row
 
   lda #0
   sta WALLY.offset_column
 
-  lda #3
+  lda #0
   sta WALLY.offset_row
 
   // $0400 + column + 40 * row
-  .var ptr = 1024 + 14 + 40 * 20
+  .var ptr = 1024 + 14 + 40 * 21
   lda #<ptr
   sta WALLY.vram_ptr
   lda #>ptr
