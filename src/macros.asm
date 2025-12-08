@@ -21,6 +21,10 @@
 .macro WallyIdle() {
   lda WALLY.on_ladder
   bne done
+  dec WALLY.idle_delay
+  bne done
+  lda #WALLY_IDLE_DELAY
+  sta WALLY.idle_delay
   lda #WALLY_STATE_IDLE
   sta WALLY.state
   done:

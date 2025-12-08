@@ -19,6 +19,8 @@ on_ladder: .byte 0
 
 state: .byte WALLY_STATE_IDLE // idle, on ladder, left, right
 
+idle_delay: .byte WALLY_IDLE_DELAY
+
 //----------------------------------------------------------------------
 update: {
 
@@ -47,11 +49,6 @@ update: {
     jsr WALLY.move_down
 
   update_sprite:
-    lda #$80
-    clc
-    adc WALLY.state
-    sta SPRITE_0_POINTER
-
     lda WALLY.y
     sta SPRITE_0_Y
 

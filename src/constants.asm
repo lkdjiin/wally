@@ -4,6 +4,7 @@
 .const LEFT_LADDER_CHAR = 66
 .const RIGHT_LADDER_CHAR = 67
 
+.const WALLY_IDLE_DELAY = 100 // Delay between an action state and idle
 .const WALLY_MOVE_DELAY = 60 // (byte) Speed of Wally, lower = faster
 
 // Below this x coordinate, Wally will start to disappear from the screen.
@@ -14,9 +15,9 @@
 .const WALLY_SCREEN_LIMIT_RIGHT = 72
 
 .const WALLY_STATE_IDLE = 0
-.const WALLY_STATE_LADDER = 1
-.const WALLY_STATE_LEFT = 2
-.const WALLY_STATE_RIGHT = 3
+.const WALLY_STATE_LADDER = 4
+.const WALLY_STATE_LEFT = 8
+.const WALLY_STATE_RIGHT = 12
 
 .const UP = 1
 .const DOWN = 2
