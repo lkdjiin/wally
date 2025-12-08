@@ -11,20 +11,23 @@ init: {
 
 //----------------------------------------------------------------------
 init_wally: {
-  // (column 14) * (8 pixels wide) + (24 left of screen)
-  .var x = 14*8+24
+  .var c = 18 // column
+  .var r = 16 // row
+
+  .var x = c*8+24 // column * (8 pixels wide) + (24 left of screen)
+  .var y = r*8+50 // row * (8 pixels tall) + (50 top of screen)
+  .var ptr = 1024 + c + 40 * r // $0400 + column + 40 * row
+
   lda #x
   sta WALLY.x
 
-  // (row 21) * (8 pixels tall) + (50 top of screen)
-  .var y = 21*8+50
   lda #y
   sta WALLY.y
 
-  lda #14
+  lda #c
   sta WALLY.column
 
-  lda #21
+  lda #r
   sta WALLY.row
 
   lda #0
@@ -33,8 +36,6 @@ init_wally: {
   lda #0
   sta WALLY.offset_row
 
-  // $0400 + column + 40 * row
-  .var ptr = 1024 + 14 + 40 * 21
   lda #<ptr
   sta WALLY.vram_ptr
   lda #>ptr
