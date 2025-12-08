@@ -17,24 +17,29 @@ wanna_move: .byte 0
 
 on_ladder: .byte 0
 
+state: .byte WALLY_STATE_IDLE // idle, on ladder, left, right
+
 //----------------------------------------------------------------------
-update_position: {
+update: {
 
   test_left:
     lda #LEFT
     cmp WALLY.wanna_move
     bne test_right
     jsr WALLY.move_left
+    jmp update_sprite
   test_right:
     lda #RIGHT
     cmp WALLY.wanna_move
     bne test_up
     jsr WALLY.move_right
+    jmp update_sprite
   test_up:
     lda #UP
     cmp WALLY.wanna_move
     bne test_down
     jsr WALLY.move_up
+    jmp update_sprite
   test_down:
     lda #DOWN
     cmp WALLY.wanna_move
@@ -42,6 +47,11 @@ update_position: {
     jsr WALLY.move_down
 
   update_sprite:
+    lda #$80
+    clc
+    adc WALLY.state
+    sta SPRITE_0_POINTER
+
     lda WALLY.y
     sta SPRITE_0_Y
 

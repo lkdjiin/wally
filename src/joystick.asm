@@ -1,22 +1,23 @@
 JOYSTICK: {
 //----------------------------------------------------------------------
 read_direction: {
+  WallyIdle()
   test_up:
     Joystick_1_Up()
     bne test_down
-    WallyWannaGo(UP)
+    WallyWannaGoUp()
   test_down:
     Joystick_1_Down()
     bne test_left
-    WallyWannaGo(DOWN)
+    WallyWannaGoDown()
   test_left:
     Joystick_1_Left()
     bne test_right
-    WallyWannaGo(LEFT)
+    WallyWannaGoLeft()
   test_right:
     Joystick_1_Right()
     bne done
-    WallyWannaGo(RIGHT)
+    WallyWannaGoRight()
   done:
     rts
 } // read_direction

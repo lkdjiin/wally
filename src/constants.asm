@@ -13,6 +13,11 @@
 // Above this x coordinate, Wally will start to disappear from the screen.
 .const WALLY_SCREEN_LIMIT_RIGHT = 72
 
+.const WALLY_STATE_IDLE = 0
+.const WALLY_STATE_LADDER = 1
+.const WALLY_STATE_LEFT = 2
+.const WALLY_STATE_RIGHT = 3
+
 .const UP = 1
 .const DOWN = 2
 .const LEFT = 4

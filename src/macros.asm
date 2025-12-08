@@ -18,6 +18,38 @@
   sta LOCATION_PTR + 1
 }
 
+.macro WallyIdle() {
+  lda WALLY.on_ladder
+  bne done
+  lda #WALLY_STATE_IDLE
+  sta WALLY.state
+  done:
+}
+
+.macro WallyWannaGoUp() {
+  WallyWannaGo(UP)
+  lda #WALLY_STATE_LADDER
+  sta WALLY.state
+}
+
+.macro WallyWannaGoDown() {
+  WallyWannaGo(DOWN)
+  lda #WALLY_STATE_LADDER
+  sta WALLY.state
+}
+
+.macro WallyWannaGoLeft() {
+  WallyWannaGo(LEFT)
+  lda #WALLY_STATE_LEFT
+  sta WALLY.state
+}
+
+.macro WallyWannaGoRight() {
+  WallyWannaGo(RIGHT)
+  lda #WALLY_STATE_RIGHT
+  sta WALLY.state
+}
+
 .macro WallyWannaGo(direction) {
   dec WALLY.move_delay
   bne done

@@ -1,4 +1,4 @@
 update: {
-  jsr WALLY.update_position
+  jsr WALLY.update
   done:
 }
