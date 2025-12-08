@@ -15,6 +15,8 @@ vram_ptr: .word 0
 // See constants UP/DOWN/LEFT/RIGHT
 wanna_move: .byte 0
 
+on_ladder: .byte 0
+
 //----------------------------------------------------------------------
 update_position: {
 
@@ -62,6 +64,10 @@ update_position: {
 
 //----------------------------------------------------------------------
 move_left: {
+  // Nope if on ladder
+  lda WALLY.on_ladder
+  bne done
+
   check_left_border:
     // if x + 1 == 0 and x == 24 then exit
     lda WALLY.x + 1
@@ -95,6 +101,10 @@ move_left: {
 
 //----------------------------------------------------------------------
 move_right: {
+  // Nope if on ladder
+  lda WALLY.on_ladder
+  bne done
+
   check_right_border:
     // if x + 1 == 1 and x == 72 then exit
     lda WALLY.x + 1
@@ -162,6 +172,8 @@ move_up: {
     jmp done
 
   ladder_ok:
+    lda #1
+    sta WALLY.on_ladder
     dec WALLY.offset_row
     lda #255
     cmp WALLY.offset_row
@@ -172,6 +184,32 @@ move_up: {
     SubWordLByte(WALLY.vram_ptr, 40)
   next:
     dec WALLY.y
+    // If offset_row == 0 and
+    // If the following target is not a ladder
+    // SS.
+    // S?.
+    // or the following is not a ladder
+    // SS.
+    // SS.
+    // .?.
+    // Then on_ladder = 0
+    lda WALLY.offset_row
+    bne done
+    WallyUpdateLocationPointer()
+    IncWord(LOCATION_PTR)
+    AddWordLByte(LOCATION_PTR, 40)
+  /* verify_target: */
+    lda #66 // left part of ladder
+    ldy #0
+    cmp (LOCATION_PTR),y
+    beq done
+
+    lda #67 // right part of ladder
+    cmp (LOCATION_PTR),y
+    beq done
+
+    sty WALLY.on_ladder
+
   done:
     lda #0
     sta WALLY.wanna_move
