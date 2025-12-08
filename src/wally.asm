@@ -73,7 +73,7 @@ move_left: {
     lda WALLY.x + 1
     bne do_it
     lda WALLY.x
-    cmp #24
+    cmp #WALLY_SCREEN_LIMIT_LEFT
     beq done
 
   do_it:
@@ -110,7 +110,7 @@ move_right: {
     lda WALLY.x + 1
     beq do_it
     lda WALLY.x
-    cmp #72
+    cmp #WALLY_SCREEN_LIMIT_RIGHT
     beq done
 
   do_it:
@@ -154,24 +154,17 @@ move_up: {
 
   // Compute target location
   IncWord(LOCATION_PTR)
-  AddWordLByte(LOCATION_PTR, 40)
+  AddWordLByte(LOCATION_PTR, CHAR_LINE_LENGTH)
   lda WALLY.offset_row
   beq verify_target
-  AddWordLByte(LOCATION_PTR, 40)
+  AddWordLByte(LOCATION_PTR, CHAR_LINE_LENGTH)
 
   verify_target:
-    lda #66 // left part of ladder
-    ldy #0
-    cmp (LOCATION_PTR),y
-    beq ladder_ok // GOT IT!
-
-    lda #67 // right part of ladder
-    cmp (LOCATION_PTR),y
-    beq ladder_ok // GOT IT!
-
+    MapCheckForLadder()
+    beq ladder_found
     jmp done
 
-  ladder_ok:
+  ladder_found:
     lda #1
     sta WALLY.on_ladder
     dec WALLY.offset_row
@@ -181,33 +174,23 @@ move_up: {
     lda #7
     sta WALLY.offset_row
     dec WALLY.row
-    SubWordLByte(WALLY.vram_ptr, 40)
+    SubWordLByte(WALLY.vram_ptr, CHAR_LINE_LENGTH)
+
   next:
     dec WALLY.y
     // If offset_row == 0 and
     // If the following target is not a ladder
     // SS.
     // S?.
-    // or the following is not a ladder
-    // SS.
-    // SS.
-    // .?.
-    // Then on_ladder = 0
+    // Then Wally is now off the ladder
     lda WALLY.offset_row
     bne done
     WallyUpdateLocationPointer()
     IncWord(LOCATION_PTR)
-    AddWordLByte(LOCATION_PTR, 40)
-  /* verify_target: */
-    lda #66 // left part of ladder
-    ldy #0
-    cmp (LOCATION_PTR),y
-    beq done
+    AddWordLByte(LOCATION_PTR, CHAR_LINE_LENGTH)
 
-    lda #67 // right part of ladder
-    cmp (LOCATION_PTR),y
+    MapCheckForLadder()
     beq done
-
     sty WALLY.on_ladder
 
   done:
@@ -218,7 +201,50 @@ move_up: {
 
 //----------------------------------------------------------------------
 move_down: {
-  // Coming soon
+  // Is Wally ready to climb down a ladder?
+  //
+  // SS.
+  // SS.
+  // .?.
+  WallyUpdateLocationPointer()
+  IncWord(LOCATION_PTR)
+  AddWordLByte(LOCATION_PTR, CHAR_LINE_LENGTH*2)
+
+  verify_target:
+    MapCheckForLadder()
+    beq ladder_found
+    jmp done
+
+  ladder_found:
+    lda #1
+    sta WALLY.on_ladder
+    inc WALLY.offset_row
+    lda #8
+    cmp WALLY.offset_row
+    bne next
+    lda #0
+    sta WALLY.offset_row
+    inc WALLY.row
+    AddWordLByte(WALLY.vram_ptr, CHAR_LINE_LENGTH)
+
+  next:
+    inc WALLY.y
+    // If the following target is not a ladder
+    // SS.
+    // SS.
+    // .?.
+    // Then not on ladder anymore
+    WallyUpdateLocationPointer()
+    IncWord(LOCATION_PTR)
+    AddWordLByte(LOCATION_PTR, CHAR_LINE_LENGTH*2)
+
+    MapCheckForLadder()
+    beq done
+    sty WALLY.on_ladder
+
+  done:
+    lda #0
+    sta WALLY.wanna_move
   rts
 }
 

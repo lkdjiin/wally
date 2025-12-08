@@ -1,3 +1,15 @@
+// Check if there is a ladder at position LOCATION_PTR.
+// Set the zero flag if there is one, else clear the flag.
+.macro MapCheckForLadder() {
+  lda #LEFT_LADDER_CHAR
+  ldy #0
+  cmp (LOCATION_PTR),y
+  beq ok // Got it!
+  lda #RIGHT_LADDER_CHAR
+  cmp (LOCATION_PTR),y
+  ok:
+}
+
 // Copy Wally vram_ptr to zero page.
 .macro WallyUpdateLocationPointer() {
   lda WALLY.vram_ptr

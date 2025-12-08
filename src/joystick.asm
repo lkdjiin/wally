@@ -6,9 +6,9 @@ read_direction: {
     bne test_down
     WallyWannaGo(UP)
   test_down:
-    /* Joystick_1_Down() */
-    /* bne test_left */
-    /* WallyWannaGo(DOWN) */
+    Joystick_1_Down()
+    bne test_left
+    WallyWannaGo(DOWN)
   test_left:
     Joystick_1_Left()
     bne test_right
