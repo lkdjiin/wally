@@ -4,6 +4,9 @@
 .const LEFT_LADDER_CHAR = 66
 .const RIGHT_LADDER_CHAR = 67
 
+
+.const ROCK_MOVE_DELAY = 60 // (byte) Speed of a rock, lower = faster
+
 .const WALLY_IDLE_DELAY = 100 // Delay between an action state and idle
 .const WALLY_MOVE_DELAY = 60 // (byte) Speed of Wally, lower = faster
 

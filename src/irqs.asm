@@ -11,6 +11,8 @@ irq1: {
 
   jsr gem_animation
   jsr wally_animation
+  jsr rock_animation
+  jsr rock_visibility
 
   // *******************************************************************
   // Uncomment for a visual hint of the IRQ timing
@@ -76,3 +78,47 @@ animation_frames:
   .byte $88, $89, $8a, $8b // Left
   .byte $8c, $8d, $8e, $8f // Right
 } // wally_animation
+
+// ---------------------------------------------------------------------
+rock_animation: {
+  dec animation_delay
+  bne done
+  lda #10
+  sta animation_delay
+  ldx animation_counter
+  cpx #4
+  bne continue
+  ldx #0
+  stx animation_counter
+  continue:
+    lda animation_frames,x
+    sta SPRITE_1_POINTER
+    inc animation_counter
+  done:
+    rts
+
+animation_delay: .byte 10
+animation_counter: .byte 0
+animation_frames: .byte $90, $91, $92, $93
+} // rock_animation
+
+// ---------------------------------------------------------------------
+// Give an invisible rock a chance to become visible.
+rock_visibility: {
+  lda ROCKS.visible
+  bne done
+  // Else 1/64 chance to enable a rock
+  jsr UTILS.random
+  lsr
+  lsr
+  bne done
+  // Reset rock y position and enable the sprite/make it visible
+  lda #40
+  sta SPRITE_1_Y
+  lda SPRITES_ENABLE
+  ora #%00000010
+  sta SPRITES_ENABLE
+  lda #1
+  sta ROCKS.visible
+  done:
+}

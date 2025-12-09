@@ -118,29 +118,42 @@ init_screen_map: {
 
 // ---------------------------------------------------------------------
 init_sprite_set: {
+  // Sprite 0 : Wally
+  // Sprite 1 : Rock
+
   lda #WHITE
   sta SPRITES_EXTRA_COLOR_1
   lda #LIGHT_GREEN
   sta SPRITES_EXTRA_COLOR_2
   lda #LIGHT_BLUE
   sta SPRITE_0_COLOR
+  lda #ORANGE
+  sta SPRITE_1_COLOR
 
   lda #32
   sta SPRITE_0_X
   lda #90
   sta SPRITE_0_Y
 
-  /* ; X coordinate high bits */
-  lda #$00
-  sta $d010
+  lda #100
+  sta SPRITE_1_X
+  lda #90
+  sta SPRITE_1_Y
 
-  lda #$01
+  // Init x coordinate high bits for all sprites
+  lda #0
+  sta SPRITES_X_9TH_BIT
+
+  lda #%00000011
   sta SPRITES_MULTICOLOR
 
   lda #$80
   sta SPRITE_0_POINTER
 
-  lda #$01
+  lda #$90
+  sta SPRITE_1_POINTER
+
+  lda #%00000001
   sta SPRITES_ENABLE
 
   rts

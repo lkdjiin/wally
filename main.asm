@@ -20,6 +20,8 @@ game_loop:
 #import "src/joystick.asm"
 #import "src/sprite.asm"
 #import "src/wally.asm"
+#import "src/rocks.asm"
+#import "src/utils.asm"
 
 *=$2000 "Sprites"
 #import "src/sprite_set.asm"

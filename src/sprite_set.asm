@@ -2,6 +2,7 @@
 // Wally back 4 - 7
 // Wally left 8 - 11
 // Wally right 12 - 15
+// Rock 16 - 19
 
 .byte $03, $C0, $00
 .byte $0F, $F0, $00
@@ -349,6 +350,96 @@
 .byte $02, $20, $00
 .byte $01, $80, $00
 .byte $00, $50, $00
+.byte $00, $00, $00
+.byte $00, $00, $00
+.byte $00, $00, $00
+.byte $00, $00, $00
+.byte $00, $00, $00
+.byte 0
+
+// Multicolor mode, BG color: 0, Sprite color: 8, multicolor1: 1, multicolor2: 13
+.byte $0E, $80, $00
+.byte $3A, $80, $00
+.byte $39, $A0, $00
+.byte $29, $A0, $00
+.byte $E6, $A0, $00
+.byte $A6, $A8, $00
+.byte $AA, $AA, $00
+.byte $AA, $AA, $00
+.byte $AA, $AA, $00
+.byte $AA, $AA, $00
+.byte $2A, $A8, $00
+.byte $2A, $A8, $00
+.byte $0A, $A0, $00
+.byte $0A, $A0, $00
+.byte $0A, $A0, $00
+.byte $02, $80, $00
+.byte $00, $00, $00
+.byte $00, $00, $00
+.byte $00, $00, $00
+.byte $00, $00, $00
+.byte $00, $00, $00
+.byte 0
+.byte $02, $B0, $00
+.byte $02, $A0, $00
+.byte $0A, $6C, $00
+.byte $0A, $6B, $00
+.byte $0A, $9B, $00
+.byte $2A, $9A, $00
+.byte $AA, $AA, $00
+.byte $AA, $AA, $00
+.byte $AA, $AA, $00
+.byte $AA, $AA, $00
+.byte $2A, $A8, $00
+.byte $2A, $A8, $00
+.byte $0A, $A0, $00
+.byte $0A, $A0, $00
+.byte $0A, $A0, $00
+.byte $02, $80, $00
+.byte $00, $00, $00
+.byte $00, $00, $00
+.byte $00, $00, $00
+.byte $00, $00, $00
+.byte $00, $00, $00
+.byte 0
+.byte $02, $80, $00
+.byte $0A, $A0, $00
+.byte $0A, $A0, $00
+.byte $0A, $A0, $00
+.byte $2A, $A8, $00
+.byte $2A, $A8, $00
+.byte $AA, $AA, $00
+.byte $AA, $AA, $00
+.byte $AA, $AA, $00
+.byte $AA, $AA, $00
+.byte $2A, $9A, $00
+.byte $0A, $98, $00
+.byte $0A, $68, $00
+.byte $0A, $60, $00
+.byte $02, $A0, $00
+.byte $02, $80, $00
+.byte $00, $00, $00
+.byte $00, $00, $00
+.byte $00, $00, $00
+.byte $00, $00, $00
+.byte $00, $00, $00
+.byte 0
+.byte $02, $80, $00
+.byte $0A, $A0, $00
+.byte $0A, $A0, $00
+.byte $0A, $A0, $00
+.byte $2A, $A8, $00
+.byte $2A, $A8, $00
+.byte $AA, $AA, $00
+.byte $AA, $AA, $00
+.byte $AA, $AA, $00
+.byte $AA, $AA, $00
+.byte $A6, $A8, $00
+.byte $26, $A0, $00
+.byte $29, $A0, $00
+.byte $09, $A0, $00
+.byte $0A, $80, $00
+.byte $02, $80, $00
 .byte $00, $00, $00
 .byte $00, $00, $00
 .byte $00, $00, $00
