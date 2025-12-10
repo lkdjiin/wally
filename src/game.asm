@@ -1,5 +1,6 @@
 GAME: {
 
+cage_on: .byte 1
 keys_left: .byte 3 // 3 keys to grab
 
 // Keys: column, row, visible
@@ -9,9 +10,29 @@ blue_key: .byte 1, 6, 1
 
 update: {
   jsr check_keys
+  jsr check_cage
   done:
     rts
 } // update
+
+//----------------------------------------------------------------------
+check_cage: {
+  lda GAME.cage_on
+  beq done
+
+  // If keys_left == 0 then remove the cage
+  lda GAME.keys_left
+  bne done
+
+  lda SPRITES_ENABLE
+  and #%01111111
+  sta SPRITES_ENABLE
+  lda #0
+  sta GAME.cage_on
+
+  done:
+    rts
+} // check_cage
 
 //----------------------------------------------------------------------
 check_keys: {
@@ -75,6 +96,6 @@ check_keys: {
 
   done:
   rts
-}
+} // check_keys
 
 } // GAME
