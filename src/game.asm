@@ -1,0 +1,80 @@
+GAME: {
+
+keys_left: .byte 3 // 3 keys to grab
+
+// Keys: column, row, visible
+gold_key: .byte 2, 21, 1
+purple_key: .byte 37, 11, 1
+blue_key: .byte 1, 6, 1
+
+update: {
+  jsr check_keys
+  done:
+    rts
+} // update
+
+//----------------------------------------------------------------------
+check_keys: {
+  // If wally is on gold key then take it
+  lda GAME.gold_key + 2 // visible?
+  beq check_blue_key
+  lda GAME.gold_key // column
+  cmp WALLY.column
+  bne check_blue_key
+  lda GAME.gold_key + 1 // row
+  cmp WALLY.row
+  bne check_blue_key
+
+  // Take the gold key
+  lda #0
+  sta GAME.gold_key + 2
+  lda #32 // Space char
+  sta VRAM + 2 + 40 * 21
+  sta VRAM + 2 + 40 * 20
+  dec keys_left
+  jmp done
+
+  check_blue_key:
+    // If wally is on blue key then take it
+    lda GAME.blue_key + 2 // visible?
+    beq check_purple_key
+    lda GAME.blue_key // column
+    cmp WALLY.column
+    bne check_purple_key
+    lda GAME.blue_key + 1 // row
+    cmp WALLY.row
+    bne check_purple_key
+
+    // Take the blue key
+    lda #0
+    sta GAME.blue_key + 2
+    lda #32 // Space char
+    sta VRAM + 1 + 40 * 6
+    sta VRAM + 1 + 40 * 5
+    dec keys_left
+    jmp done
+
+  check_purple_key:
+    // If wally is on purple key then take it
+    lda GAME.purple_key + 2 // visible?
+    beq done
+    lda GAME.purple_key // column
+    cmp WALLY.column
+    bne done
+    lda GAME.purple_key + 1 // row
+    cmp WALLY.row
+    bne done
+
+    // Take the purple key
+    lda #0
+    sta GAME.purple_key + 2
+    lda #32 // Space char
+    sta VRAM + 38 + 40 * 11
+    sta VRAM + 38 + 40 * 10
+    dec keys_left
+
+  done:
+  rts
+}
+
+} // GAME

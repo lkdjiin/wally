@@ -20,6 +20,7 @@ game_loop:
 #import "src/joystick.asm"
 #import "src/sprite.asm"
 #import "src/wally.asm"
+#import "src/game.asm"
 #import "src/rocks.asm"
 #import "src/interceptor.asm"
 #import "src/utils.asm"
