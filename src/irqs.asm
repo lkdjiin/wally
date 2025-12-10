@@ -12,6 +12,7 @@ irq1: {
   jsr gem_animation
   jsr wally_animation
   jsr rock_animation
+  jsr interceptor_animation
   jsr rock_visibility
 
   // *******************************************************************
@@ -101,6 +102,31 @@ animation_delay: .byte 10
 animation_counter: .byte 0
 animation_frames: .byte $90, $91, $92, $93
 } // rock_animation
+
+// ---------------------------------------------------------------------
+interceptor_animation: {
+  .var delay = 5
+
+  dec animation_delay
+  bne done
+  lda #delay
+  sta animation_delay
+  ldx animation_counter
+  cpx #3
+  bne continue
+  ldx #0
+  stx animation_counter
+  continue:
+    lda animation_frames,x
+    sta SPRITE_4_POINTER
+    inc animation_counter
+  done:
+    rts
+
+animation_delay: .byte delay
+animation_counter: .byte 0
+animation_frames: .byte $95, $96, $97
+} // interceptor_animation
 
 // ---------------------------------------------------------------------
 // Give an invisible rock a chance to become visible.
