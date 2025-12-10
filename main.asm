@@ -28,8 +28,8 @@ game_loop:
 *=$2000 "Sprites"
 #import "src/sprite_set.asm"
 
-*=$2800 "Screen map"
-#import "src/screen_map.asm"
-
 *=$3000 "Character set"
 #import "src/character_set.asm"
+
+*=$4000 "Screen map"
+#import "src/screen_map.asm"

@@ -76,21 +76,21 @@ init_character_set: {
 init_screen_map: {
   // Code imported as is from PETSCII Editor.
 
-  lda #$00
-  sta $fb
+  lda #$00 // <===
+  sta $fb  // LSB screen character data
   sta $fd
   sta $f7
 
-  lda #$28
-  sta $fc
+  lda #$40 // <===
+  sta $fc  // MSB screen character data
 
   lda #$04
   sta $fe
 
-  lda #$e8
-  sta $f9
-  lda #$2b
-  sta $fa
+  lda #$e8 // <===
+  sta $f9  // LSB screen color data
+  lda #$43 // <===
+  sta $fa  // MSB screen color data
 
   lda #$d8
   sta $f8
