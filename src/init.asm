@@ -1,5 +1,6 @@
 //----------------------------------------------------------------------
 init: {
+  jsr init_game
   jsr init_wally
   jsr init_character_set
   jsr init_screen_map
@@ -8,6 +9,17 @@ init: {
 
   rts
 } // init
+
+//----------------------------------------------------------------------
+init_game: {
+  // Puts VRAM location of the first life symbol in zero page.
+  .var first_life_on_screen = VRAM + 26 + 40 * 1
+  lda #<first_life_on_screen
+  sta LIVES_IN_VRAM
+  lda #>first_life_on_screen
+  sta LIVES_IN_VRAM + 1
+  rts
+} // init_game
 
 //----------------------------------------------------------------------
 init_wally: {

@@ -9,6 +9,7 @@ irq1: {
   /* lda #YELLOW */
   /* sta BORDER */
 
+  jsr check_collision
   jsr gem_animation
   jsr wally_animation
   jsr rocks_animation
@@ -151,7 +152,7 @@ rock_1_visibility: {
   lda #1
   sta ROCKS.visible_1
   done:
-}
+} // rock_1_visibility
 
 // ---------------------------------------------------------------------
 // Give an invisible rock a chance to become visible.
@@ -170,4 +171,44 @@ rock_2_visibility: {
   lda #1
   sta ROCKS.visible_2
   done:
-}
+} // rock_2_visibility
+
+// ---------------------------------------------------------------------
+check_collision: {
+  lda SPRITE_SPRITE_COLLISION
+  tax
+  and #%00000001 // Is Wally involved in a collision?
+  beq no_collision
+
+  txa
+  and #%00010110 // A rock or the interceptor?
+  beq done
+
+  // Makes rocks and interceptor invisible
+  lda #0
+  sta ROCKS.visible_1
+  sta ROCKS.visible_2
+  sta SPRITE_1_Y
+  sta SPRITE_2_Y
+  lda SPRITES_X_9TH_BIT
+  ora #%00010000
+  sta SPRITES_X_9TH_BIT
+  lda #100 // "Hide" interceptor in right border
+  sta SPRITE_4_X
+
+  // Remove a life symbol from screen
+  lda #32 // space char
+  ldy #0
+  sta (LIVES_IN_VRAM),y
+  inc LIVES_IN_VRAM // +2 to the location to
+  inc LIVES_IN_VRAM // be ready for location
+
+  // and Wally is loosing a life
+  dec WALLY.lives
+  bne done
+  brk // TODO Make something cooler!
+
+  no_collision:
+  done:
+  rts
+} // check_collision
