@@ -74,22 +74,28 @@ init_character_set: {
 
 //----------------------------------------------------------------------
 init_screen_map: {
-  // Code imported as is from PETSCII Editor.
+  // Code adapted from PETSCII Editor.
 
-  lda #$00 // <===
+  lda #$00 // <=== game screen
+  /* lda #$d0 // <=== intro screen */
   sta $fb  // LSB screen character data
+
+  lda #$00
   sta $fd
   sta $f7
 
-  lda #$40 // <===
+  /* lda #$47 // <=== intro screen */
+  lda #$40 // <=== game screen
   sta $fc  // MSB screen character data
 
   lda #$04
   sta $fe
 
-  lda #$e8 // <===
+  /* lda #$b8 // <=== intro screen */
+  lda #$e8 // <=== game screen
   sta $f9  // LSB screen color data
-  lda #$43 // <===
+  /* lda #$4b // <=== intro screen */
+  lda #$43 // <=== game screen
   sta $fa  // MSB screen color data
 
   lda #$d8
