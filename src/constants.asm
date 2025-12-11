@@ -4,11 +4,11 @@
 .const LEFT_LADDER_CHAR = 66
 .const RIGHT_LADDER_CHAR = 67
 
-.const INTERCEPTOR_MOVE_DELAY = 60 // (byte) Speed of the interceptor, lower = faster
-.const ROCK_MOVE_DELAY = 60 // (byte) Speed of a rock, lower = faster
+.const INTERCEPTOR_MOVE_DELAY = 45 // (byte) Speed of the interceptor, lower = faster
+.const ROCK_MOVE_DELAY = 37 // (byte) Speed of a rock, lower = faster
 
 .const WALLY_IDLE_DELAY = 100 // Delay between an action state and idle
-.const WALLY_MOVE_DELAY = 40 // (byte) Speed of Wally, lower = faster
+.const WALLY_MOVE_DELAY = 35 // (byte) Speed of Wally, lower = faster
 
 // Below this x coordinate, Wally will start to disappear from the screen.
 // 24 is the first in-screen row for a sprite

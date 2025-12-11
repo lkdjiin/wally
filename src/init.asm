@@ -126,6 +126,7 @@ init_screen_map: {
 init_sprite_set: {
   // Sprite 0 : Wally
   // Sprite 1 : Rock
+  // Sprite 2 : Rock
   // Sprite 7 : Cage
   // Sprite 4 : Interceptor
 
@@ -137,6 +138,7 @@ init_sprite_set: {
   sta SPRITE_0_COLOR
   lda #ORANGE
   sta SPRITE_1_COLOR
+  sta SPRITE_2_COLOR
   lda #BLUE
   sta SPRITE_4_COLOR
   lda #GRAY
@@ -149,8 +151,10 @@ init_sprite_set: {
 
   lda #100
   sta SPRITE_1_X
+  sta SPRITE_2_X
   lda #90
   sta SPRITE_1_Y
+  sta SPRITE_2_Y
 
   lda #50
   sta SPRITE_4_X
@@ -166,7 +170,7 @@ init_sprite_set: {
   lda #%00000000
   sta SPRITES_X_9TH_BIT
 
-  lda #%00010011
+  lda #%00010111
   sta SPRITES_MULTICOLOR
 
   lda #$80
@@ -174,6 +178,7 @@ init_sprite_set: {
 
   lda #$90
   sta SPRITE_1_POINTER
+  sta SPRITE_2_POINTER
 
   lda #$95
   sta SPRITE_4_POINTER
