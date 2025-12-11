@@ -8,9 +8,12 @@ gold_key: .byte 2, 21, 1
 purple_key: .byte 37, 11, 1
 blue_key: .byte 1, 6, 1
 
+gem: .byte 10, 1, 1 // column, row, visible
+
 update: {
   jsr check_keys
   jsr check_cage
+  jsr check_win
   done:
     rts
 } // update
@@ -97,5 +100,31 @@ check_keys: {
   done:
   rts
 } // check_keys
+
+//----------------------------------------------------------------------
+check_win: {
+  // Exit if cage is visible
+  lda GAME.cage_on
+  bne done
+
+  lda GAME.gem // column
+  cmp WALLY.column
+  bne done
+  lda GAME.gem + 1 // row
+  cmp WALLY.row
+  bne done
+
+  // Got the gem!
+  lda #32 // Space char
+  sta VRAM + 10 + 40 * 2
+  sta VRAM + 10 + 40 * 1
+  sta VRAM + 11 + 40 * 2
+  sta VRAM + 11 + 40 * 1
+  lda #0
+  sta GAME.gem + 2
+
+  done:
+    rts
+} // check_win
 
 } // GAME

@@ -29,6 +29,8 @@ irq1: {
 
 // ---------------------------------------------------------------------
 gem_animation: {
+  lda GAME.gem + 2 // visible?
+  beq done
   dec animation_delay
   bne done
   lda #GEM_ANIMATION_DELAY
