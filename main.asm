@@ -21,6 +21,7 @@ game_loop:
 #import "src/sprite.asm"
 #import "src/wally.asm"
 #import "src/game.asm"
+#import "src/score.asm"
 #import "src/rocks.asm"
 #import "src/interceptor.asm"
 #import "src/utils.asm"

@@ -1,5 +1,6 @@
 //----------------------------------------------------------------------
 init: {
+  cld // Manual says it's not guaranted at power up.
   jsr init_game
   jsr init_wally
   jsr init_character_set

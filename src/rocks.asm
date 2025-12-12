@@ -29,6 +29,7 @@ update_rock_1: {
     cmp SPRITE_1_Y
     bne done
 
+    jsr SCORE.add_1
     // Else choose randomly a new x position for the next one
     jsr UTILS.random
     and #%00111110 // Make it 32, even, possibilities
@@ -73,6 +74,7 @@ update_rock_2: {
     cmp SPRITE_2_Y
     bne done
 
+    jsr SCORE.add_1
     // Else choose randomly a new x position for the next one
     jsr UTILS.random
     and #%00111110 // Make it 32, even, possibilities

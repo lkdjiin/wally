@@ -2,6 +2,7 @@
 irq1: {
   PushAXY()
   dec INTERRUPT_STATUS // This is an illegible way to acknowledge the raster interrupt
+  cld // Force binary mode
 
   // *******************************************************************
   // Uncomment for a visual hint of the IRQ timing
@@ -16,6 +17,7 @@ irq1: {
   jsr interceptor_animation
   jsr rock_1_visibility
   jsr rock_2_visibility
+  jsr display_score
 
   // *******************************************************************
   // Uncomment for a visual hint of the IRQ timing
@@ -212,3 +214,36 @@ check_collision: {
   done:
   rts
 } // check_collision
+
+// ---------------------------------------------------------------------
+display_score: {
+  lda SCORE.score
+  tax // Copy score in X (the two first digits)
+  lsr // Right shift 4 times so we'll work with the high nibble
+  lsr
+  lsr
+  lsr
+  ora #%00110000 // Add $30, the '0' character
+  sta VRAM + 34 + 40 * 1
+
+  txa            // Get back the score in A
+  and #%00001111 // Keep only the low nibble
+  ora #%00110000 // Add $30
+  sta VRAM + 35 + 40 * 1
+
+  // Then once again with the last two digits
+  lda SCORE.score + 1
+  tax // Copy score in X (the two first digits)
+  lsr // Right shift 4 times so we'll work with the high nibble
+  lsr
+  lsr
+  lsr
+  ora #%00110000 // Add $30, the '0' character
+  sta VRAM + 36 + 40 * 1
+
+  txa            // Get back the score in A
+  and #%00001111 // Keep only the low nibble
+  ora #%00110000 // Add $30
+  sta VRAM + 37 + 40 * 1
+  rts
+} // display_score

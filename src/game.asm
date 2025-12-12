@@ -56,6 +56,7 @@ check_keys: {
   sta VRAM + 2 + 40 * 21
   sta VRAM + 2 + 40 * 20
   dec keys_left
+  jsr SCORE.add_15
   jmp done
 
   check_blue_key:
@@ -76,6 +77,7 @@ check_keys: {
     sta VRAM + 1 + 40 * 6
     sta VRAM + 1 + 40 * 5
     dec keys_left
+    jsr SCORE.add_15
     jmp done
 
   check_purple_key:
@@ -96,6 +98,7 @@ check_keys: {
     sta VRAM + 38 + 40 * 11
     sta VRAM + 38 + 40 * 10
     dec keys_left
+    jsr SCORE.add_15
 
   done:
   rts
@@ -106,6 +109,9 @@ check_win: {
   // Exit if cage is visible
   lda GAME.cage_on
   bne done
+  // Exit if gem is already taken
+  lda GAME.gem + 2
+  beq done
 
   lda GAME.gem // column
   cmp WALLY.column
@@ -115,6 +121,7 @@ check_win: {
   bne done
 
   // Got the gem!
+  jsr SCORE.add_50
   lda #32 // Space char
   sta VRAM + 10 + 40 * 2
   sta VRAM + 10 + 40 * 1
