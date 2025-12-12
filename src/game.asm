@@ -25,6 +25,10 @@ reset_game: {
   lda #LIGHT_RED
   sta BORDER
 
+  // Initialize the random generator with a different seed each time
+  lda JIFFY_LOW
+  sta UTILS.micrornd_state
+
   jsr init_game
   jsr init_wally
   jsr init_game_screen_map
