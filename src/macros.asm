@@ -84,3 +84,8 @@
   lda JOYSTICK_1
   and #%00001000
 }
+
+.macro Joystick_1_Fire() {
+  lda JOYSTICK_1
+  and #%00010000
+}

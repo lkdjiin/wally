@@ -1,5 +1,6 @@
 GAME: {
 
+intro_on: .byte 1
 cage_on: .byte 1
 keys_left: .byte 3 // 3 keys to grab
 
@@ -17,6 +18,42 @@ update: {
   done:
     rts
 } // update
+
+//----------------------------------------------------------------------
+// Puts the program in a state ready for a new game.
+reset_game: {
+  lda #LIGHT_RED
+  sta BORDER
+
+  jsr init_game
+  jsr init_wally
+  jsr init_game_screen_map
+  jsr init_sprite_set
+
+  lda #%10010001
+  sta SPRITES_ENABLE
+
+  lda #0
+  sta GAME.intro_on
+
+  rts
+} // reset_game
+
+//----------------------------------------------------------------------
+// Puts the program in a state ready for a new intro.
+reset_intro: {
+  lda #BLACK
+  sta BORDER
+
+  jsr init_intro_screen_map
+  lda #%10000001
+  sta SPRITES_ENABLE
+
+  lda #1
+  sta GAME.intro_on
+
+  rts
+} // reset_intro
 
 //----------------------------------------------------------------------
 check_cage: {

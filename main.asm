@@ -7,6 +7,12 @@ BasicUpstart2(start)
 *=* "Main"
 start:
   jsr init
+
+intro_loop:
+#import "src/intro/update.asm"
+#import "src/intro/inputs.asm"
+  jmp intro_loop
+
 game_loop:
 #import "src/update.asm"
 #import "src/inputs.asm"

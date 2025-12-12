@@ -4,7 +4,7 @@ init: {
   jsr init_game
   jsr init_wally
   jsr init_character_set
-  jsr init_screen_map
+  jsr init_intro_screen_map
   jsr init_sprite_set
   jsr init_irq
 
@@ -19,12 +19,23 @@ init_game: {
   sta LIVES_IN_VRAM
   lda #>first_life_on_screen
   sta LIVES_IN_VRAM + 1
+
+  lda #1
+  sta GAME.gem + 2
+  sta GAME.gold_key + 2
+  sta GAME.purple_key + 2
+  sta GAME.blue_key + 2
+  sta GAME.cage_on
+
+  lda #3
+  sta GAME.keys_left
+
   rts
 } // init_game
 
 //----------------------------------------------------------------------
 init_wally: {
-  .var c = 18 // column
+  .var c = 19 // column
   .var r = 16 // row
 
   .var x = c*8+24 // column * (8 pixels wide) + (24 left of screen)
@@ -53,6 +64,7 @@ init_wally: {
   sta WALLY.vram_ptr
   lda #>ptr
   sta WALLY.vram_ptr + 1
+  rts
 } // init_wally
 
 //----------------------------------------------------------------------
@@ -73,7 +85,7 @@ init_character_set: {
   lda #RED
   sta EXTRA_COLOR_2
 
-  lda #LIGHT_RED
+  lda #BLACK
   sta BORDER
 
   lda #BLACK
@@ -86,28 +98,75 @@ init_character_set: {
 } // init_character_set
 
 //----------------------------------------------------------------------
-init_screen_map: {
+init_intro_screen_map: {
   // Code adapted from PETSCII Editor.
 
-  lda #$00 // <=== game screen
-  /* lda #$d0 // <=== intro screen */
+  /* lda #$00 // <=== game screen */
+  lda #$d0 // <=== intro screen
   sta $fb  // LSB screen character data
 
   lda #$00
   sta $fd
   sta $f7
 
-  /* lda #$47 // <=== intro screen */
+  lda #$47 // <=== intro screen
+  /* lda #$40 // <=== game screen */
+  sta $fc  // MSB screen character data
+
+  lda #$04
+  sta $fe
+
+  lda #$b8 // <=== intro screen
+  /* lda #$e8 // <=== game screen */
+  sta $f9  // LSB screen color data
+  lda #$4b // <=== intro screen
+  /* lda #$43 // <=== game screen */
+  sta $fa  // MSB screen color data
+
+  lda #$d8
+  sta $f8
+
+  ldx #$00
+  ldy #$00
+  lda ($fb),y
+  sta ($fd),y
+  lda ($f9),y
+  sta ($f7),y
+  iny
+  bne *-9
+
+  inc $fc
+  inc $fe
+  inc $fa
+  inc $f8
+
+  inx
+  cpx #$04
+  bne *-24
+
+  rts
+} // init_intro_screen_map
+
+//----------------------------------------------------------------------
+// TODO Factor init_game_screen_map & init_intro_screen_map
+init_game_screen_map: {
+  // Code adapted from PETSCII Editor.
+
+  lda #$00 // <=== game screen
+  sta $fb  // LSB screen character data
+
+  lda #$00
+  sta $fd
+  sta $f7
+
   lda #$40 // <=== game screen
   sta $fc  // MSB screen character data
 
   lda #$04
   sta $fe
 
-  /* lda #$b8 // <=== intro screen */
   lda #$e8 // <=== game screen
   sta $f9  // LSB screen color data
-  /* lda #$4b // <=== intro screen */
   lda #$43 // <=== game screen
   sta $fa  // MSB screen color data
 
@@ -133,7 +192,7 @@ init_screen_map: {
   bne *-24
 
   rts
-} // init_screen_map
+} // init_game_screen_map
 
 // ---------------------------------------------------------------------
 init_sprite_set: {
@@ -171,7 +230,7 @@ init_sprite_set: {
 
   lda #50
   sta SPRITE_4_X
-  lda #96
+  lda #216
   sta SPRITE_4_Y
 
   lda #100
@@ -199,7 +258,7 @@ init_sprite_set: {
   lda #$94
   sta SPRITE_7_POINTER
 
-  lda #%10010001
+  lda #%00000001
   sta SPRITES_ENABLE
 
   rts
@@ -223,6 +282,5 @@ init_irq: {
   lda #>irq1
   sta INTERRUPT_SERVICE_ROUTINE_ADDRESS+1
   cli
-  rts
   rts
 } // init_irq

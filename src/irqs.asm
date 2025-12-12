@@ -10,11 +10,13 @@ irq1: {
   /* lda #YELLOW */
   /* sta BORDER */
 
+  jsr wally_animation
+  jsr interceptor_animation
+  lda GAME.intro_on
+  bne quit
   jsr check_collision
   jsr gem_animation
-  jsr wally_animation
   jsr rocks_animation
-  jsr interceptor_animation
   jsr rock_1_visibility
   jsr rock_2_visibility
   jsr display_score
@@ -25,6 +27,7 @@ irq1: {
   /* lda #LIGHT_RED */
   /* sta BORDER */
 
+  quit:
   PullYXA()
   jmp SYSTEM_IRQ_HANDLER
   rts
