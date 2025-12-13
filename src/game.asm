@@ -48,6 +48,9 @@ reset_game: {
 //----------------------------------------------------------------------
 // Puts the program in a state ready for a new intro.
 reset_intro: {
+  lda #1
+  sta GAME.intro_on
+
   lda #music.startSong
   jsr music.init
   lda #BLACK
@@ -56,9 +59,6 @@ reset_intro: {
   jsr init_intro_screen_map
   lda #%10000001
   sta SPRITES_ENABLE
-
-  lda #1
-  sta GAME.intro_on
 
   rts
 } // reset_intro
