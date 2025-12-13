@@ -22,6 +22,8 @@ update: {
 //----------------------------------------------------------------------
 // Puts the program in a state ready for a new game.
 reset_game: {
+  lda #music.startSong - 1
+  jsr music.init
   lda #LIGHT_RED
   sta BORDER
 
@@ -46,6 +48,8 @@ reset_game: {
 //----------------------------------------------------------------------
 // Puts the program in a state ready for a new intro.
 reset_intro: {
+  lda #music.startSong
+  jsr music.init
   lda #BLACK
   sta BORDER
 

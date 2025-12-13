@@ -12,6 +12,7 @@ irq1: {
 
   jsr wally_animation
   jsr interceptor_animation
+  jsr music.play
   lda GAME.intro_on
   bne quit
   jsr check_collision

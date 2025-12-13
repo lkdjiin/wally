@@ -3,6 +3,8 @@ BasicUpstart2(start)
 #import "6502lib/macros.asm"
 #import "c64lib/macros.asm"
 #import "src/constants.asm"
+#import "src/macros.asm"
+.var music = LoadSid("extra/wally.sid")
 
 *=* "Main"
 start:
@@ -20,7 +22,6 @@ game_loop:
   rts
 
 /* #import "src/variables.asm" */
-#import "src/macros.asm"
 #import "src/init.asm"
 #import "src/irqs.asm"
 #import "src/joystick.asm"
@@ -40,3 +41,6 @@ game_loop:
 
 *=$4000 "Screen map"
 #import "src/screen_map.asm"
+
+*=music.location "Music" // $5000
+.fill music.size, music.getData(i)

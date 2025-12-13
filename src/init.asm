@@ -1,6 +1,7 @@
 //----------------------------------------------------------------------
 init: {
   cld // Manual says it's not guaranted at power up.
+  jsr init_music
   jsr init_game
   jsr init_wally
   jsr init_character_set
@@ -10,6 +11,13 @@ init: {
 
   rts
 } // init
+
+//----------------------------------------------------------------------
+init_music: {
+  lda #music.startSong // Intro song
+  jsr music.init
+  rts
+} // init_music
 
 //----------------------------------------------------------------------
 init_game: {

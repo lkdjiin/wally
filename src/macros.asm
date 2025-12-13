@@ -1,3 +1,13 @@
+// Branch if Less Than
+.pseudocommand blt arg {
+  bcc arg
+}
+
+// Branch if Greater or Equal
+.pseudocommand bge arg {
+  bcs arg
+}
+
 // Check if there is a ladder at position LOCATION_PTR.
 // Set the zero flag if there is one, else clear the flag.
 .macro MapCheckForLadder() {

@@ -32,6 +32,8 @@
 // Will contain VRAM address of the first life symbol on the screen.
 .const LIVES_IN_VRAM = $02 // This is a word, so $03 is also used.
 
+// $04 is used by the sid player.
+
 // Pointer in VRAM at the col,row where is the top-left corner of the
 // Wally's sprite.
 .const LOCATION_PTR = $22 // This is a word, so $23 is also used.
