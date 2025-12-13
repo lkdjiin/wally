@@ -55,6 +55,9 @@ reset_intro: {
   jsr music.init
   lda #BLACK
   sta BORDER
+  
+  lda #WALLY_STATE_IDLE
+  sta WALLY.state
 
   jsr init_intro_screen_map
   lda #%10000001
