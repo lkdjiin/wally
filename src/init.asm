@@ -199,6 +199,28 @@ init_game_screen_map: {
   cpx #$04
   bne *-24
 
+  // Now we need to take into account the remaining number of lives of
+  // Wally.
+  // counter = 3
+  // loop:
+  // if counter == WALLY.lives then quit
+  // remove a life from the screen
+  // dec counter
+  // goto loop
+  ldy #0
+  ldx #3
+  loop:
+    cpx WALLY.lives
+    beq quit
+    // Remove a life symbol from screen
+    lda #32 // space char
+    sta (LIVES_IN_VRAM),y
+    inc LIVES_IN_VRAM // +2 to the location to
+    inc LIVES_IN_VRAM // be ready for location
+    dex
+    jmp loop
+
+  quit:
   rts
 } // init_game_screen_map
 
