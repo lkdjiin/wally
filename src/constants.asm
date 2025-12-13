@@ -1,8 +1,8 @@
 .const CHAR_LINE_LENGTH = 40
 .const GEM_ANIMATION_DELAY = 25 // Number of frames between two different chars
 
-.const LEFT_LADDER_CHAR = 66
-.const RIGHT_LADDER_CHAR = 67
+.const FIRST_LADDER_CHAR = 73
+.const LAST_LADDER_CHAR = 78
 
 .const INTERCEPTOR_MOVE_DELAY = 45 // (byte) Speed of the interceptor, lower = faster
 .const ROCK_MOVE_DELAY = 37 // (byte) Speed of a rock, lower = faster

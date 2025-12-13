@@ -170,8 +170,8 @@ move_up: {
   AddWordLByte(LOCATION_PTR, CHAR_LINE_LENGTH)
 
   verify_target:
-    MapCheckForLadder()
-    beq ladder_found
+    MapCheckForAnyLadder()
+    bcs ladder_found
     jmp done
 
   ladder_found:
@@ -199,8 +199,12 @@ move_up: {
     IncWord(LOCATION_PTR)
     AddWordLByte(LOCATION_PTR, CHAR_LINE_LENGTH)
 
-    MapCheckForLadder()
+    // If it's row 14 then Wally it on the top of the half-ladder.
+    lda #14
+    cmp WALLY.row
     beq done
+    MapCheckForAnyLadder()
+    bcs done
     sty WALLY.on_ladder
 
   done:
@@ -221,8 +225,8 @@ move_down: {
   AddWordLByte(LOCATION_PTR, CHAR_LINE_LENGTH*2)
 
   verify_target:
-    MapCheckForLadder()
-    beq ladder_found
+    MapCheckForAnyLadder()
+    bcs ladder_found
     jmp done
 
   ladder_found:
@@ -248,8 +252,16 @@ move_down: {
     IncWord(LOCATION_PTR)
     AddWordLByte(LOCATION_PTR, CHAR_LINE_LENGTH*2)
 
-    MapCheckForLadder()
+    // If it's row 13 or 8 then Wally is at the bottom of a "in the ground"
+    // ladder.
+    lda #13
+    cmp WALLY.row
     beq done
+    lda #8
+    cmp WALLY.row
+    beq done
+    MapCheckForAnyLadder()
+    bcs done
     sty WALLY.on_ladder
 
   done:

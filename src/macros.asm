@@ -8,16 +8,19 @@
   bcs arg
 }
 
-// Check if there is a ladder at position LOCATION_PTR.
-// Set the zero flag if there is one, else clear the flag.
-.macro MapCheckForLadder() {
-  lda #LEFT_LADDER_CHAR
+// Check if there is a ladder (any kind) at position LOCATION_PTR.
+// Set the C flag if there is one, else clear the C flag.
+.macro MapCheckForAnyLadder() {
   ldy #0
-  cmp (LOCATION_PTR),y
-  beq ok // Got it!
-  lda #RIGHT_LADDER_CHAR
-  cmp (LOCATION_PTR),y
-  ok:
+  // if char >= 73 and char < 79 then it's a ladder
+  lda (LOCATION_PTR),y
+  cmp #FIRST_LADDER_CHAR
+  blt quit
+  lda (LOCATION_PTR),y
+  cmp #LAST_LADDER_CHAR + 1
+  bge quit
+  sec
+  quit:
 }
 
 // Copy Wally vram_ptr to zero page.
