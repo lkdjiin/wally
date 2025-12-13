@@ -177,6 +177,8 @@ check_win: {
   sta VRAM + 11 + 40 * 1
   lda #0
   sta GAME.gem + 2
+  jsr INTERCEPTOR.speed_up
+  jsr ROCKS.speed_up
 
   done:
     rts

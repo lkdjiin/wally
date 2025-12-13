@@ -1,13 +1,14 @@
 INTERCEPTOR: {
 
-move_delay: .byte INTERCEPTOR_MOVE_DELAY
+next_move_delay: .byte INTERCEPTOR_INITIAL_MOVE_DELAY
+move_delay: .byte INTERCEPTOR_INITIAL_MOVE_DELAY
 y_pos: .byte 96, 136, 176, 216
 
 //----------------------------------------------------------------------
 update: {
   dec INTERCEPTOR.move_delay
   bne done
-  lda #INTERCEPTOR_MOVE_DELAY
+  lda INTERCEPTOR.next_move_delay
   sta INTERCEPTOR.move_delay
 
   // If 9th bit == 1 and x == 200 then disappear
@@ -47,5 +48,14 @@ update: {
   done:
     rts
 } // update
+
+//----------------------------------------------------------------------
+speed_up: {
+  sec
+  lda INTERCEPTOR.next_move_delay
+  sbc #5
+  sta INTERCEPTOR.next_move_delay
+  rts
+}
 
 } // INTERCEPTOR

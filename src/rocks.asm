@@ -1,8 +1,9 @@
 ROCKS: {
 
-move_delay_1: .byte ROCK_MOVE_DELAY
+next_move_delay: .byte ROCK_INITIAL_MOVE_DELAY
+move_delay_1: .byte ROCK_INITIAL_MOVE_DELAY
 visible_1: .byte 0
-move_delay_2: .byte ROCK_MOVE_DELAY
+move_delay_2: .byte ROCK_INITIAL_MOVE_DELAY
 visible_2: .byte 0
 
 update: {
@@ -20,7 +21,7 @@ update_rock_1: {
     // Don't move a rock at every iteration, it would be too fast
     dec ROCKS.move_delay_1
     bne done
-    lda #ROCK_MOVE_DELAY
+    lda ROCKS.next_move_delay
     sta ROCKS.move_delay_1
     inc SPRITE_1_Y
 
@@ -65,7 +66,7 @@ update_rock_2: {
     // Don't move a rock at every iteration, it would be too fast
     dec ROCKS.move_delay_2
     bne done
-    lda #ROCK_MOVE_DELAY
+    lda ROCKS.next_move_delay
     sta ROCKS.move_delay_2
     inc SPRITE_2_Y
 
@@ -101,6 +102,14 @@ update_rock_2: {
     rts
 } // update_rock_2
 
+//----------------------------------------------------------------------
+speed_up: {
+  sec
+  lda ROCKS.next_move_delay
+  sbc #3
+  sta ROCKS.next_move_delay
+  rts
+}
 positions:
   .word 40, 56, 64, 72, 80, 88, 96, 104
   .word 112,120,128,136,144,152,160,168

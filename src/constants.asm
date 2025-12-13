@@ -4,8 +4,8 @@
 .const FIRST_LADDER_CHAR = 73
 .const LAST_LADDER_CHAR = 78
 
-.const INTERCEPTOR_MOVE_DELAY = 45 // (byte) Speed of the interceptor, lower = faster
-.const ROCK_MOVE_DELAY = 37 // (byte) Speed of a rock, lower = faster
+.const INTERCEPTOR_INITIAL_MOVE_DELAY = 45 // (byte) Speed of the interceptor, lower = faster
+.const ROCK_INITIAL_MOVE_DELAY = 37 // (byte) Speed of a rock, lower = faster
 
 .const WALLY_IDLE_DELAY = 100 // Delay between an action state and idle
 .const WALLY_MOVE_DELAY = 35 // (byte) Speed of Wally, lower = faster
