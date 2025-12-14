@@ -1,6 +1,10 @@
 //----------------------------------------------------------------------
+// FIXME There is too much confusion below between "init" and "reset".
 init: {
   cld // Manual says it's not guaranted at power up.
+
+  jsr WALLY.reset_lives
+  jsr SCORE.reset
   jsr init_music
   jsr init_game
   jsr init_wally

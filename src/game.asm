@@ -11,6 +11,8 @@ blue_key: .byte 1, 6, 1
 
 fruit: .byte 10, 1, 1 // column, row, visible
 
+flash_memory: .byte 0
+
 update: {
   jsr check_keys
   jsr check_cage

@@ -2,6 +2,13 @@ SCORE: {
 
 score: .byte $00, $00 // In BCD, so not the same order that usual.
 
+reset: {
+  lda #0
+  sta score
+  sta score + 1
+  rts
+}
+
 add_1: {
   sed                 // Score must be computed in decimal mode
   lda SCORE.score + 1 // Two last digits first

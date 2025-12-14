@@ -270,4 +270,11 @@ move_down: {
   rts
 }
 
+//----------------------------------------------------------------------
+reset_lives: {
+  lda #3
+  sta WALLY.lives
+  rts
+} // reset_lives
+
 } // WALLY

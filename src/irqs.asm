@@ -212,7 +212,6 @@ check_collision: {
   // and Wally is loosing a life
   dec WALLY.lives
   bne done
-  brk // TODO Make something cooler!
 
   no_collision:
   done:
