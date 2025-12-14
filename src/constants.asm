@@ -27,6 +27,9 @@
 .const LEFT = 4
 .const RIGHT = 8
 
+.const KEY_SONG_TIME = 80
+.const LIFE_SONG_TIME = 100
+
 // Zero page -----------------------------------------------------------
 
 // Will contain VRAM address of the first life symbol on the screen.

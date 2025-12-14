@@ -42,5 +42,12 @@ game_loop:
 *=$4000 "Screen map"
 #import "src/screen_map.asm"
 
+// The sid file contains 5 songs.
+// -1 Main theme
+// 0  Intro theme
+// 1  Win
+// 2  Life lost
+// 3  Key grabed
+// 4  Game over
 *=music.location "Music" // $5000
 .fill music.size, music.getData(i)

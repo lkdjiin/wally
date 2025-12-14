@@ -8,6 +8,22 @@
   bcs arg
 }
 
+.macro GamePlayKeySong() {
+  lda #music.startSong + 3
+  jsr music.init
+  lda #KEY_SONG_TIME
+  sta GAME.key_song_timer
+  sta GAME.key_song_on
+}
+
+.macro GamePlayLifeSong() {
+  lda #music.startSong + 2
+  jsr music.init
+  lda #LIFE_SONG_TIME
+  sta GAME.life_song_timer
+  sta GAME.life_song_on
+}
+
 // Check if there is a ladder (any kind) at position LOCATION_PTR.
 // Set the C flag if there is one, else clear the C flag.
 .macro MapCheckForAnyLadder() {

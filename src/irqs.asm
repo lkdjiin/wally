@@ -15,6 +15,7 @@ irq1: {
   jsr music.play
   lda GAME.intro_on
   bne quit
+  jsr check_songs
   jsr check_collision
   jsr fruit_animation
   jsr rocks_animation
@@ -202,6 +203,7 @@ check_collision: {
   lda #100 // "Hide" interceptor in right border
   sta SPRITE_4_X
 
+
   // Remove a life symbol from screen
   lda #32 // space char
   ldy #0
@@ -211,7 +213,8 @@ check_collision: {
 
   // and Wally is loosing a life
   dec WALLY.lives
-  bne done
+  beq done // Don't play life song if there is no more lives (no lives == game over)
+  GamePlayLifeSong()
 
   no_collision:
   done:
@@ -250,3 +253,29 @@ display_score: {
   sta VRAM + 37 + 40 * 1
   rts
 } // display_score
+
+// ---------------------------------------------------------------------
+check_songs: {
+  lda GAME.key_song_on
+  beq life_song
+  dec GAME.key_song_timer
+  bne life_song
+  lda #0
+  sta GAME.key_song_on
+  lda #music.startSong - 1
+  jsr music.init
+  jmp done
+
+  life_song:
+  lda GAME.life_song_on
+  beq done
+  dec GAME.life_song_timer
+  bne done
+  lda #0
+  sta GAME.life_song_on
+  lda #music.startSong - 1
+  jsr music.init
+
+  done:
+  rts
+}

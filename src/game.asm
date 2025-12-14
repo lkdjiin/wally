@@ -12,6 +12,10 @@ blue_key: .byte 1, 6, 1
 fruit: .byte 10, 1, 1 // column, row, visible
 
 flash_memory: .byte 0
+key_song_on: .byte 0
+key_song_timer: .byte 0
+life_song_on: .byte 0
+life_song_timer: .byte 0
 
 update: {
   jsr check_keys
@@ -57,7 +61,7 @@ reset_intro: {
   jsr music.init
   lda #BLACK
   sta BORDER
-  
+
   lda #WALLY_STATE_IDLE
   sta WALLY.state
 
@@ -106,6 +110,7 @@ check_keys: {
   sta VRAM + 2 + 40 * 21
   sta VRAM + 2 + 40 * 20
   dec keys_left
+  GamePlayKeySong()
   jsr SCORE.add_15
   jmp done
 
@@ -127,6 +132,7 @@ check_keys: {
     sta VRAM + 1 + 40 * 6
     sta VRAM + 1 + 40 * 5
     dec keys_left
+    GamePlayKeySong()
     jsr SCORE.add_15
     jmp done
 
@@ -148,6 +154,7 @@ check_keys: {
     sta VRAM + 38 + 40 * 11
     sta VRAM + 38 + 40 * 10
     dec keys_left
+    GamePlayKeySong()
     jsr SCORE.add_15
 
   done:
@@ -185,5 +192,37 @@ check_win: {
   done:
     rts
 } // check_win
+
+//----------------------------------------------------------------------
+win_sequence: {
+  dec BORDER
+  lda JIFFY_LOW
+  adc #190 // The exact timing depends of the music
+  sta GAME.flash_memory
+  lda #music.startSong + 1
+  jsr music.init
+  loop_win:
+    lda JIFFY_LOW
+    cmp GAME.flash_memory
+    bne loop_win
+  inc BORDER
+  rts
+} // win_sequence
+
+//----------------------------------------------------------------------
+game_over_sequence: {
+  inc BORDER
+  lda JIFFY_LOW
+  adc #240 // The exact timing depends of the music
+  sta GAME.flash_memory
+  lda #music.startSong + 4
+  jsr music.init
+  loop:
+    lda JIFFY_LOW
+    cmp GAME.flash_memory
+    bne loop
+  dec BORDER
+  rts
+} // game_over_sequence
 
 } // GAME
