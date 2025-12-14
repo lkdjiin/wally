@@ -29,7 +29,7 @@ init_game: {
   sta LIVES_IN_VRAM + 1
 
   lda #1
-  sta GAME.gem + 2
+  sta GAME.fruit + 2
   sta GAME.gold_key + 2
   sta GAME.purple_key + 2
   sta GAME.blue_key + 2

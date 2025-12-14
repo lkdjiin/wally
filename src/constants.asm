@@ -1,5 +1,5 @@
 .const CHAR_LINE_LENGTH = 40
-.const GEM_ANIMATION_DELAY = 25 // Number of frames between two different chars
+.const FRUIT_ANIMATION_DELAY = 25 // Number of frames between two different chars
 
 .const FIRST_LADDER_CHAR = 73
 .const LAST_LADDER_CHAR = 78

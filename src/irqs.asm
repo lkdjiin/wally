@@ -16,7 +16,7 @@ irq1: {
   lda GAME.intro_on
   bne quit
   jsr check_collision
-  jsr gem_animation
+  jsr fruit_animation
   jsr rocks_animation
   jsr rock_1_visibility
   jsr rock_2_visibility
@@ -35,12 +35,12 @@ irq1: {
 } // irq1
 
 // ---------------------------------------------------------------------
-gem_animation: {
-  lda GAME.gem + 2 // visible?
+fruit_animation: {
+  lda GAME.fruit + 2 // visible?
   beq done
   dec animation_delay
   bne done
-  lda #GEM_ANIMATION_DELAY
+  lda #FRUIT_ANIMATION_DELAY
   sta animation_delay
   ldx animation_counter
   cpx #2
@@ -55,9 +55,9 @@ gem_animation: {
     rts
 
 animation_chars: .byte 69, 70
-animation_delay: .byte GEM_ANIMATION_DELAY
+animation_delay: .byte FRUIT_ANIMATION_DELAY
 animation_counter: .byte 0
-} // gem_animation
+} // fruit_animation
 
 // ---------------------------------------------------------------------
 wally_animation: {

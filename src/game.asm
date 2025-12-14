@@ -9,7 +9,7 @@ gold_key: .byte 2, 21, 1
 purple_key: .byte 37, 11, 1
 blue_key: .byte 1, 6, 1
 
-gem: .byte 10, 1, 1 // column, row, visible
+fruit: .byte 10, 1, 1 // column, row, visible
 
 update: {
   jsr check_keys
@@ -157,18 +157,18 @@ check_win: {
   // Exit if cage is visible
   lda GAME.cage_on
   bne done
-  // Exit if gem is already taken
-  lda GAME.gem + 2
+  // Exit if fruit is already taken
+  lda GAME.fruit + 2
   beq done
 
-  lda GAME.gem // column
+  lda GAME.fruit // column
   cmp WALLY.column
   bne done
-  lda GAME.gem + 1 // row
+  lda GAME.fruit + 1 // row
   cmp WALLY.row
   bne done
 
-  // Got the gem!
+  // Got the fruit!
   jsr SCORE.add_50
   lda #32 // Space char
   sta VRAM + 10 + 40 * 2
@@ -176,7 +176,7 @@ check_win: {
   sta VRAM + 11 + 40 * 2
   sta VRAM + 11 + 40 * 1
   lda #0
-  sta GAME.gem + 2
+  sta GAME.fruit + 2
   jsr INTERCEPTOR.speed_up
   jsr ROCKS.speed_up
 
